@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 463" width="1040" height="463" role="img" aria-labelledby="title desc">
+<title id="title">Two matchers and an MTP-only control on one task</title><desc id="desc">Tokens/s with extended reasoning. Both search methods used the same worker implementation.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="463.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="463.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   06   ·   LOOKUP COMPARISON</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">Two matchers and an MTP-only control on one task</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Tokens/s with extended reasoning. Both search methods used the same worker implementation.</text>
+<rect x="40.00" y="141.00" width="16.00" height="16.00" fill="#3262A5" rx="2"/>
+<text x="65.00" y="154.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">All generated tokens</text>
+<rect x="290.00" y="141.00" width="16.00" height="16.00" fill="#00796F" rx="2"/>
+<text x="315.00" y="154.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Answer segment</text>
+<text x="40.00" y="213.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">MTP only</text>
+<rect x="270.00" y="180.00" width="599.97" height="24.00" fill="#3262A5" rx="2"/>
+<text x="881.97" y="198.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">42.55</text>
+<rect x="270.00" y="210.00" width="631.40" height="24.00" fill="#00796F" rx="2"/>
+<text x="913.40" y="228.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">44.78</text>
+<text x="40.00" y="290.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">vLLM n-gram</text>
+<rect x="270.00" y="257.00" width="570.02" height="24.00" fill="#3262A5" rx="2"/>
+<text x="852.02" y="275.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">40.43</text>
+<rect x="270.00" y="287.00" width="560.28" height="24.00" fill="#00796F" rx="2"/>
+<text x="842.28" y="305.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">39.74</text>
+<text x="40.00" y="367.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">Source-aware Lookup</text>
+<rect x="270.00" y="334.00" width="611.25" height="24.00" fill="#3262A5" rx="2"/>
+<text x="893.25" y="352.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">43.35</text>
+<rect x="270.00" y="364.00" width="636.71" height="24.00" fill="#00796F" rx="2"/>
+<text x="918.71" y="382.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">45.16</text>
+<line x1="40.00" y1="408.00" x2="1000.00" y2="408.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="441.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">One natural completion per setting. Output lengths differed. Only the search function changed between matchers.</text>
+</g>
+</svg>

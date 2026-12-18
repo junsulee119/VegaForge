@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 536" width="1040" height="536" role="img" aria-labelledby="title desc">
+<title id="title">Lookup increased throughput on five of sixteen tasks</title><desc id="desc">Change in overall tokens/s with Lookup enabled. Each mark compares one pair of natural completions.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="536.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="536.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   07   ·   LOOKUP BEFORE THE STATE FIX</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">Lookup increased throughput on five of sixteen tasks</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Change in overall tokens/s with Lookup enabled. Each mark compares one pair of natural completions.</text>
+<circle cx="47.00" cy="151.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<text x="64.00" y="157.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">English</text>
+<rect x="187.00" y="145.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<text x="210.00" y="157.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Korean</text>
+<text x="996.00" y="157.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="end">1 pair per task</text>
+<line x1="272.00" y1="177.00" x2="272.00" y2="439.00" stroke="#DDE7ED" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="272.00" y="465.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="middle">-5%</text>
+<line x1="457.00" y1="177.00" x2="457.00" y2="439.00" stroke="#435C70" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="457.00" y="465.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="middle">0%</text>
+<line x1="642.00" y1="177.00" x2="642.00" y2="439.00" stroke="#DDE7ED" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="642.00" y="465.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="middle">5%</text>
+<line x1="827.00" y1="177.00" x2="827.00" y2="439.00" stroke="#DDE7ED" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="827.00" y="465.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="middle">10%</text>
+<text x="40.00" y="216.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">Prose</text>
+<line x1="176.00" y1="210.00" x2="1000.00" y2="210.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="450.54" cy="202.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<rect x="358.74" y="212.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<circle cx="283.66" cy="186.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<rect x="773.01" y="228.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<text x="40.00" y="281.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">Coding</text>
+<line x1="176.00" y1="275.00" x2="1000.00" y2="275.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<rect x="553.64" y="277.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<circle cx="366.78" cy="267.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<rect x="692.51" y="293.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<circle cx="228.02" cy="251.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<text x="40.00" y="346.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">Fiction</text>
+<line x1="176.00" y1="340.00" x2="1000.00" y2="340.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="347.74" cy="332.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<rect x="423.47" y="342.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<circle cx="504.44" cy="316.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<rect x="928.68" y="358.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<text x="40.00" y="411.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">Guide</text>
+<line x1="176.00" y1="405.00" x2="1000.00" y2="405.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="301.12" cy="397.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<rect x="397.17" y="407.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<circle cx="431.83" cy="381.00" r="6" fill="white" stroke="#3262A5" stroke-width="3.5"/>
+<rect x="351.22" y="423.00" width="12.00" height="12.00" fill="#00796F" rx="1"/>
+<line x1="40.00" y1="481.00" x2="1000.00" y2="481.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="514.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">Pre-fix build. The geometric mean change was +0.10%. Fourteen of sixteen pairs produced different outputs.</text>
+</g>
+</svg>

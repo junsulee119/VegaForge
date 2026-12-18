@@ -1,0 +1,27 @@
+{
+  "kernel_ms_per_token_2048": {
+    "ffn_gate_up": 9.560211906249906,
+    "ffn_down": 5.421199000000006,
+    "attention_in": 4.678468468749996,
+    "final_output": 3.173222187499998,
+    "attention_out": 2.689352343750005,
+    "full_attention": 1.564435781250036,
+    "gdn_core": 1.5406513750001212,
+    "other": 1.0200407187499918
+  },
+  "steady_tokens": 32,
+  "attention_trace": [
+    {
+      "input_tokens": 2048,
+      "output_tokens": 128,
+      "direct_f16_ms": 136.136422,
+      "busy_ms": 3752.437591
+    },
+    {
+      "input_tokens": 65536,
+      "output_tokens": 128,
+      "direct_f16_ms": 2894.620762,
+      "busy_ms": 6489.578504
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "state_column": {
+    "archived_accepted_drafts": 3,
+    "expected_state_column": 3,
+    "legacy_state_column": 0
+  },
+  "handoff": {
+    "metadata_only": {
+      "proposed": 7,
+      "accepted": 3,
+      "compared_tokens": 27,
+      "matching_serial": false,
+      "max_abs_logit_difference": 24.34375
+    },
+    "metadata_and_convolution": {
+      "proposed": 7,
+      "accepted": 3,
+      "compared_tokens": 27,
+      "matching_serial": true,
+      "max_abs_logit_difference": 0.0390625
+    }
+  },
+  "sampler": {
+    "seeds": 4096,
+    "width": 7,
+    "implicit_explicit_one_hot_equal": true,
+    "accepted_length_counts": [
+      1008,
+      749,
+      570,
+      479,
+      328,
+      235,
+      192,
+      535
+    ]
+  },
+  "mixed_proposals": {
+    "start_after_token": 198,
+    "end_after_token": 1034,
+    "common_tokens": 836,
+    "baseline_tg": 53.88745389639464,
+    "hybrid_tg": 47.49641801175842,
+    "hybrid_vs_baseline_pct": -11.85997003481326
+  },
+  "baseline_profiler_shutdown_timed_out": true
+}

@@ -1,0 +1,14 @@
+mode,variant,operation,sample,baseline_us,candidate_us,time_saved_pct,statistic
+AR,001,FFN down prefetch,fixed M1,82.74012307326,82.70638684431712,0.039781789053146596,median of paired changes
+AR,002,"Two heads, 16 splits",fixed 64K,1480.1979064941406,1486.9718551635742,-0.43660719164805856,median of paired changes
+AR,003,Smaller output workgroup,fixed M1,38.35142403841019,38.85684907436371,-1.301294943721117,median of paired changes
+AR,004,Larger GDN input tile,fixed M1,68.31427911917369,75.75647036234538,-10.896750459858428,median of paired changes
+AR,005,FFN gate/up prefetch,fixed M1,141.8326993783315,141.1726971467336,0.4724250606764239,median of paired changes
+AR,006,"Two heads, 32 vs 16 splits",fixed 64K,1477.1278699239094,1358.191967010498,8.056058736402544,median of paired changes
+AR,002+006,Two heads + 32 splits,64K trace,23185.9,21695,6.430201113607847,ratio of means
+MTP,001,Reduced draft vocabulary,64K trace,3063,1688,44.89063010120796,ratio of means
+MTP,002,"Direct FP16, one head",fixed 64K,4451.71324412028,5293.072700500488,-18.90603743591611,median of paired changes
+MTP,002+003,"Direct FP16, six heads",64K trace,4353.218933712122,3391.718025735294,22.087125012959707,ratio of means
+MTP,004,Six draft heads,64K trace,1444.1587878787877,1334.2403235294119,7.6112450564266965,ratio of means
+MTP,005,"Smaller K tile, output",fixed M4,49.85002179940542,66.48378074169159,-33.34754317372253,median of paired changes
+MTP,006,Fused GDN norm and gate,64K trace,8.656108961960026,3.412776595744681,60.57377961919836,ratio of means

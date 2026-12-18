@@ -142,12 +142,80 @@ def verify_selection():
     print("P5 timing and output flags checked, P2 led P5 on 8/8 inputs")
 
 
+def verify_profiles():
+    ar = load("profiling/ar")
+    check(ar["steady_tokens"] == 32, "AR window")
+    for r, expected in zip(ar["attention_trace"], [3.63, 44.60], strict=True):
+        close(100 * r["direct_f16_ms"] / r["busy_ms"], expected, 0.005)
+    for r, cycles, attention in zip(rows("profiling/mtp"), [35, 35, 34],
+                                    [3.50, 18.23, 69.36], strict=True):
+        check(int(r["cycles"]) == cycles, "MTP cycle count")
+        fields = ["verify_awq_ms", "verify_attention_ms", "draft_head_ms", "other_ms"]
+        close(sum(float(r[f]) for f in fields), r["cycle_ms"])
+        close(float(r["verify_attention_ms"]), attention, 0.005)
+    changes = rows("profiling/candidates")
+    check(Counter(r["mode"] for r in changes) == {"AR": 7, "MTP": 6}, "candidate rows")
+    for r in changes:
+        if r["statistic"] == "ratio of means":
+            close(100 * (1 - float(r["candidate_us"]) / float(r["baseline_us"])),
+                  r["time_saved_pct"])
+        elif r["statistic"] == "median of paired changes":
+            # Published time medians do not reconstruct the paired percentage.
+            check((float(r["baseline_us"]) - float(r["candidate_us"]))
+                  * float(r["time_saved_pct"]) > 0, "paired direction")
+        else:
+            raise ValueError("Unknown statistic")
+    print("AR shares, MTP cycles and candidate timings checked")
+
+
+def verify_lookup():
+    def gain(new, base, key):
+        return 100 * (float(new[key]) / float(base[key]) - 1)
+
+    control, ngram, lookup = rows("p3/matchers")
+    for r in [control, ngram, lookup]:
+        close(int(r["timed_answer_tokens"]) / float(r["timed_answer_s"]), r["answer_tg"])
+    for r in [ngram, lookup]:
+        check(int(r["lookup_cycles"]) * 7 == int(r["lookup_proposed"]), "proposal width")
+        check(0.61 < int(r["lookup_accepted"]) / int(r["lookup_proposed"]) < 0.63,
+              "Lookup acceptance")
+    for reference, full, answer in [(ngram, 7.23, 13.64), (control, 1.88, 0.84)]:
+        close(gain(lookup, reference, "overall_tg"), full, 0.005)
+        close(gain(lookup, reference, "answer_tg"), answer, 0.005)
+    cases = rows("p3/answer-window")
+    for name, full, answer, share in [("Code", 1.88, 0.84, 54.5),
+                                      ("English fiction", 2.80, 79.30, 93.3),
+                                      ("Korean guide", -0.31, -0.39, 17.8)]:
+        off, on = [r for r in cases if r["workload"] == name]
+        check((off["lookup"], on["lookup"]) == ("off", "on"), name)
+        close(gain(on, off, "overall_tg"), full, 0.005)
+        close(gain(on, off, "answer_tg"), answer, 0.005)
+        close(100 * int(off["thinking_tokens"]) / int(off["total_tokens"]), share, 0.05)
+    diag = load("p3/diagnostics")
+    sampler = diag["sampler"]
+    check(sum(sampler["accepted_length_counts"]) == sampler["seeds"] == 4096
+          and sampler["implicit_explicit_one_hot_equal"], "sampler")
+    handoff = diag["handoff"]
+    fixed = handoff["metadata_and_convolution"]
+    check(not handoff["metadata_only"]["matching_serial"] and fixed["matching_serial"]
+          and (fixed["accepted"], fixed["proposed"], fixed["compared_tokens"]) == (3, 7, 27),
+          "partial acceptance")
+    window = diag["mixed_proposals"]
+    check(window["end_after_token"] - window["start_after_token"] ==
+          window["common_tokens"] == 836, "common window")
+    close(100 * (window["hybrid_tg"] / window["baseline_tg"] - 1),
+          window["hybrid_vs_baseline_pct"])
+    print("Three-way matcher rates, answer windows and Lookup diagnostics checked")
+
+
 def main():
     verify_hashes()
     for name, n in [("experiments", 58), ("campaigns", 18)]:
         check(len(rows(name)) == len({r["record"] for r in rows(name)}) == n, name)
     verify_c4()
+    verify_profiles()
     verify_selection()
+    verify_lookup()
     b1 = rows("quality/b1")
     outcomes = {r["task"]: r["status"] for r in b1}
     check(len(b1) == 93 and all(outcomes[r["task"]] == r["status"] for r in b1), "B1 repeats")

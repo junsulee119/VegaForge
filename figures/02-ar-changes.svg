@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 582" width="1040" height="582" role="img" aria-labelledby="title desc">
+<title id="title">Sharing KV reads helped with the right split count</title><desc id="desc">Reduction in time for the named operation. Bars to the left of zero indicate a slowdown.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="582.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="582.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   02   ·   AR KERNEL CHANGES</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">Sharing KV reads helped with the right split count</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Reduction in time for the named operation. Bars to the left of zero indicate a slowdown.</text>
+<text x="40.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Change</text>
+<text x="330.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Test</text>
+<text x="720.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="middle">0</text>
+<text x="1000.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="end">Time saved</text>
+<rect x="30.00" y="173.00" width="980.00" height="42.00" fill="#F3F7FA" rx="3"/>
+<text x="40.00" y="200.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">FFN down prefetch</text>
+<text x="330.00" y="200.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed M1</text>
+<rect x="720.00" y="184.00" width="0.72" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="200.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+0.04%</text>
+<text x="40.00" y="246.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Two heads, 16 splits</text>
+<text x="330.00" y="246.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed 64K</text>
+<rect x="712.14" y="230.00" width="7.86" height="20.00" fill="#B34224" rx="0"/>
+<text x="1000.00" y="246.00" font-size="19" fill="#B34224" font-weight="700" text-anchor="end">-0.44%</text>
+<rect x="30.00" y="265.00" width="980.00" height="42.00" fill="#F3F7FA" rx="3"/>
+<text x="40.00" y="292.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Smaller output workgroup</text>
+<text x="330.00" y="292.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed M1</text>
+<rect x="696.58" y="276.00" width="23.42" height="20.00" fill="#B34224" rx="0"/>
+<text x="1000.00" y="292.00" font-size="19" fill="#B34224" font-weight="700" text-anchor="end">-1.30%</text>
+<text x="40.00" y="338.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Larger GDN input tile</text>
+<text x="330.00" y="338.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed M1</text>
+<rect x="523.86" y="322.00" width="196.14" height="20.00" fill="#B34224" rx="0"/>
+<text x="1000.00" y="338.00" font-size="19" fill="#B34224" font-weight="700" text-anchor="end">-10.90%</text>
+<rect x="30.00" y="357.00" width="980.00" height="42.00" fill="#F3F7FA" rx="3"/>
+<text x="40.00" y="384.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">FFN gate/up prefetch</text>
+<text x="330.00" y="384.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed M1</text>
+<rect x="720.00" y="368.00" width="8.50" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="384.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+0.47%</text>
+<text x="40.00" y="430.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Two heads, 32 vs 16 splits</text>
+<text x="330.00" y="430.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed 64K</text>
+<rect x="720.00" y="414.00" width="145.01" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="430.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+8.06%</text>
+<rect x="30.00" y="449.00" width="980.00" height="42.00" fill="#F3F7FA" rx="3"/>
+<text x="40.00" y="476.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Two heads + 32 splits</text>
+<text x="330.00" y="476.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">64K trace</text>
+<rect x="720.00" y="460.00" width="115.74" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="476.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+6.43%</text>
+<line x1="720.00" y1="168.00" x2="720.00" y2="500.00" stroke="#435C70" stroke-width="1.4" stroke-dasharray="none"/>
+<line x1="40.00" y1="527.00" x2="1000.00" y2="527.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="560.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">Fixed inputs use paired microbenchmarks. Traces compare mean times in requests with 65,536 input tokens.</text>
+</g>
+</svg>

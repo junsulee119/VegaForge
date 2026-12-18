@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 491" width="1040" height="491" role="img" aria-labelledby="title desc">
+<title id="title">Verification attention grows from 3.5 to 69.4 ms</title><desc id="desc">Time per MTP3 cycle (ms) in the baseline trace. The five AWQ projection groups stay near 29 ms.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="491.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="491.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   03   ·   MTP PROFILING</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">Verification attention grows from 3.5 to 69.4 ms</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Time per MTP3 cycle (ms) in the baseline trace. The five AWQ projection groups stay near 29 ms.</text>
+<rect x="40.00" y="143.00" width="16.00" height="16.00" fill="#122B40" rx="2"/>
+<text x="65.00" y="156.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Verify AWQ</text>
+<rect x="250.00" y="143.00" width="16.00" height="16.00" fill="#00796F" rx="2"/>
+<text x="275.00" y="156.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Verify attention</text>
+<rect x="525.00" y="143.00" width="16.00" height="16.00" fill="#9BB7CE" rx="2"/>
+<text x="550.00" y="156.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Draft head</text>
+<rect x="749.00" y="143.00" width="16.00" height="16.00" fill="#DDE7ED" rx="2"/>
+<text x="774.00" y="156.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Other + gaps</text>
+<text x="40.00" y="225.00" font-size="20" fill="#122B40" font-weight="700" text-anchor="start">2K</text>
+<rect x="116.00" y="194.00" width="176.53" height="48.00" fill="#122B40" rx="0"/>
+<text x="204.26" y="224.00" font-size="16" fill="white" font-weight="700" text-anchor="middle">29.03</text>
+<rect x="292.53" y="194.00" width="21.25" height="48.00" fill="#00796F" rx="0"/>
+<text x="303.15" y="186.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="middle">3.50</text>
+<rect x="313.78" y="194.00" width="54.16" height="48.00" fill="#9BB7CE" rx="0"/>
+<text x="340.86" y="224.00" font-size="16" fill="#122B40" font-weight="700" text-anchor="middle">8.91</text>
+<rect x="367.94" y="194.00" width="92.74" height="48.00" fill="#DDE7ED" rx="0"/>
+<text x="414.31" y="224.00" font-size="16" fill="#122B40" font-weight="700" text-anchor="middle">15.25</text>
+<text x="473.68" y="224.00" font-size="20" fill="#122B40" font-weight="700" text-anchor="start">56.7</text>
+<text x="40.00" y="309.00" font-size="20" fill="#122B40" font-weight="700" text-anchor="start">16K</text>
+<rect x="116.00" y="278.00" width="176.50" height="48.00" fill="#122B40" rx="0"/>
+<text x="204.25" y="308.00" font-size="16" fill="white" font-weight="700" text-anchor="middle">29.03</text>
+<rect x="292.50" y="278.00" width="110.83" height="48.00" fill="#00796F" rx="0"/>
+<text x="347.92" y="308.00" font-size="16" fill="white" font-weight="700" text-anchor="middle">18.23</text>
+<rect x="403.33" y="278.00" width="54.17" height="48.00" fill="#9BB7CE" rx="0"/>
+<text x="430.41" y="308.00" font-size="16" fill="#122B40" font-weight="700" text-anchor="middle">8.91</text>
+<rect x="457.50" y="278.00" width="101.55" height="48.00" fill="#DDE7ED" rx="0"/>
+<text x="508.27" y="308.00" font-size="16" fill="#122B40" font-weight="700" text-anchor="middle">16.70</text>
+<text x="572.05" y="308.00" font-size="20" fill="#122B40" font-weight="700" text-anchor="start">72.9</text>
+<text x="40.00" y="393.00" font-size="20" fill="#122B40" font-weight="700" text-anchor="start">64K</text>
+<rect x="116.00" y="362.00" width="176.52" height="48.00" fill="#122B40" rx="0"/>
+<text x="204.26" y="392.00" font-size="16" fill="white" font-weight="700" text-anchor="middle">29.03</text>
+<rect x="292.52" y="362.00" width="421.71" height="48.00" fill="#00796F" rx="0"/>
+<text x="503.38" y="392.00" font-size="16" fill="white" font-weight="700" text-anchor="middle">69.36</text>
+<rect x="714.24" y="362.00" width="54.13" height="48.00" fill="#9BB7CE" rx="0"/>
+<text x="741.30" y="392.00" font-size="16" fill="#122B40" font-weight="700" text-anchor="middle">8.90</text>
+<rect x="768.36" y="362.00" width="133.24" height="48.00" fill="#DDE7ED" rx="0"/>
+<text x="834.99" y="392.00" font-size="16" fill="#122B40" font-weight="700" text-anchor="middle">21.91</text>
+<text x="914.61" y="392.00" font-size="20" fill="#122B40" font-weight="700" text-anchor="start">129.2</text>
+<line x1="40.00" y1="436.00" x2="1000.00" y2="436.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="469.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">Mean after skipping two startup cycles. The 2K, 16K and 64K traces contain 35, 35 and 34 steady cycles.</text>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 564" width="1040" height="564" role="img" aria-labelledby="title desc">
+<title id="title">Long prompts shift the cost toward attention</title><desc id="desc">Two traces with speculation off. The left panel groups kernels. The right isolates direct FP16 reads.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="564.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="564.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   01   ·   AUTOREGRESSIVE DECODE</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">Long prompts shift the cost toward attention</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Two traces with speculation off. The left panel groups kernels. The right isolates direct FP16 reads.</text>
+<text x="40.00" y="163.00" font-size="20" fill="#122B40" font-weight="700" text-anchor="start">2K  /  GPU time per token (ms)</text>
+<text x="40.00" y="206.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">FFN gate/up</text>
+<rect x="232.00" y="190.00" width="286.81" height="20.00" fill="#3262A5" rx="2"/>
+<text x="529.81" y="206.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">9.56</text>
+<text x="40.00" y="245.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">FFN down</text>
+<rect x="232.00" y="229.00" width="162.64" height="20.00" fill="#3262A5" rx="2"/>
+<text x="405.64" y="245.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">5.42</text>
+<text x="40.00" y="284.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Attention + GDN in</text>
+<rect x="232.00" y="268.00" width="140.35" height="20.00" fill="#3262A5" rx="2"/>
+<text x="383.35" y="284.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">4.68</text>
+<text x="40.00" y="323.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Final norm + head</text>
+<rect x="232.00" y="307.00" width="95.20" height="20.00" fill="#3262A5" rx="2"/>
+<text x="338.20" y="323.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">3.17</text>
+<text x="40.00" y="362.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Attention + GDN out</text>
+<rect x="232.00" y="346.00" width="80.68" height="20.00" fill="#3262A5" rx="2"/>
+<text x="323.68" y="362.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">2.69</text>
+<text x="40.00" y="401.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Full attention</text>
+<rect x="232.00" y="385.00" width="46.93" height="20.00" fill="#00796F" rx="2"/>
+<text x="289.93" y="401.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">1.56</text>
+<text x="40.00" y="440.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">GDN core</text>
+<rect x="232.00" y="424.00" width="46.22" height="20.00" fill="#3262A5" rx="2"/>
+<text x="289.22" y="440.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">1.54</text>
+<text x="40.00" y="479.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Other</text>
+<rect x="232.00" y="463.00" width="30.60" height="20.00" fill="#3262A5" rx="2"/>
+<text x="273.60" y="479.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="start">1.02</text>
+<line x1="620.00" y1="142.00" x2="620.00" y2="486.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="659.00" y="163.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="start">Direct F16 share of GPU busy time</text>
+<rect x="697.00" y="421.86" width="82.00" height="18.14" fill="#00796F" rx="3"/>
+<text x="738.00" y="410.86" font-size="22" fill="#00796F" font-weight="700" text-anchor="middle">3.63%</text>
+<text x="738.00" y="473.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="middle">2K</text>
+<rect x="863.00" y="216.98" width="82.00" height="223.02" fill="#00796F" rx="3"/>
+<text x="904.00" y="205.98" font-size="22" fill="#00796F" font-weight="700" text-anchor="middle">44.60%</text>
+<text x="904.00" y="473.00" font-size="19" fill="#122B40" font-weight="700" text-anchor="middle">64K</text>
+<line x1="660.00" y1="440.00" x2="985.00" y2="440.00" stroke="#435C70" stroke-width="1" stroke-dasharray="none"/>
+<line x1="40.00" y1="509.00" x2="1000.00" y2="509.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="542.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">32 steady tokens at left. Two 128-token outputs at right, measuring the direct kernel without the combine step.</text>
+</g>
+</svg>

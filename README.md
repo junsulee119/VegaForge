@@ -1,47 +1,72 @@
 # VegaForge
 
-**Single-GPU LLM inference on AMD Instinct MI50 (gfx906, 32 GB)** · September–December 2026 · [한국어 요약](README.ko.md)
+**Qwen3.8-27B on one AMD Instinct MI50 · 32 GB · gfx906**
 
-How much can one MI50 gain from changing the way it reads weights and the KV cache? This archive follows that question from HipFire and llama.cpp to a local vLLM stack running Qwen3.8-27B. It includes slower candidates, failed runs, numerical differences and the final choice of research configurations.
+[한국어](README.ko.md) · [Research notes](docs/01-background.md) · [Kernels](code/README.md) · [Data](data/README.md) · [Recheck the numbers](#verification)
 
-| Start here | What you can check |
+Can a single MI50 hold a 27B model and a 128K context? We fit **130,816 input + 256 output tokens** on the card with 4-bit weights and FP16 KV storage. Generation slowed as the cache grew. Reading FP16 keys directly and sharing reads across six query heads cut verification attention and combine time by 22.09% in a 64K trace.
+
+With multi-token prediction proposing up to three tokens (MTP3) on both sides, the optimized path generated code **9.13% faster at 2K** and **15.93% faster at 64K**. At 128K, generation reached **17.95 tokens/s**. A short chat slowed down by 6.11%. Each configuration had only one timed request at 32K and above.
+
+![Change in decode throughput for seven inputs. MTP3 gained 15.93% at 64K and lost 6.11% in chat.](figures/05-decode.svg)
+
+The chart compares each mode with its own control. Autoregressive decoding (AR) generates one token at a time. MTP3 verifies several positions together. Throughput excludes the first token. [All 13 comparisons, repetitions and first output differences](reports/p2.md)
+
+## Where the time went
+
+At 2K, the quantized weight projections took about 29 ms per MTP cycle. At 64K they still took about 29 ms, while verification attention rose from **3.50 to 69.36 ms**. That changed which work was worth optimizing.
+
+![Mean baseline cycle times for 2K, 16K and 64K. Verification attention accounts for most of the increase.](figures/03-mtp-profile.svg)
+
+| What we changed | What we observed |
 |---|---|
-| [M=4 packed-weight prefetch](reports/c4.md) | A **5.58%** median decode gain at 2,048 input tokens, two controls, all 15 timed requests and five projection shapes |
-| [AR and MTP kernel selection](reports/p2.md) | Six AR and six MTP experiments, 13 direct comparisons and the 128K memory limit |
-| [Lookup and final integration](reports/lookup.md) | Why replay savings did not reliably translate to faster generation |
-| [Measurement and quality](reports/methods.md) | Hardware, controls, token drift, 91 short tasks and the limits of the evidence |
-| [Experiment ledger](reports/experiments.md) · [Campaign ledger](reports/campaigns.md) | All 58 experiment IDs and 18 campaign records, including preparation-only work |
-| [Data and verification](data/README.md) · [Kernel sources and patch](code/README.md) | Public CSV/JSON, offline checks, historical HIP and an unbenchmarked port |
+| [Prefetched packed W4 weights for four-row verification](reports/c4.md) | Median decode went from 53.925 to 56.937 tokens/s at 2K (+5.58%, six requests per side). This earlier change became part of the baseline. |
+| [Shared KV reads between attention heads](docs/04-mtp-optimization.md) | Direct FP16 reads alone slowed the four-row test. With six heads sharing reads, verification attention plus combine took 4.353 → 3.392 ms/call in the 64K trace. |
+| [Reduced the draft vocabulary](docs/04-mtp-optimization.md#the-draft-head-was-already-reading-quickly) | A smaller draft head saved work through 64K. It needed too much memory alongside 10 GiB of KV at 128K. The target always scored the full vocabulary. |
+| [Reused spans from earlier reasoning and output](docs/05-lookup-decoding.md) | In one coding task, source-aware Lookup beat the vLLM n-gram matcher by 7.23% in overall generation speed. Its advantage over MTP alone was 1.88%. Outputs varied. |
+
+These gains use different controls. Adding them would overstate the result.
 
 ## Final comparison
 
-One active request. Generation throughput (TG) in tokens/s excludes the first token. Higher is faster. TTFT is time to first token. The fastest measured configuration in each row is bold.
+The **baseline** uses the earlier four-row prefetch change. **Length-specific** uses the selected kernels and chooses the KV budget and draft vocabulary at startup. **Unified** uses one memory layout, shared draft weights and Lookup enabled at every length.
 
-| Input | Tokens | P5 n | Output | B1 | P2 | P5 | P5 TTFT (s) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| chat | 201 | 3 | 42 | **67.86** | 63.82 | 43.18 | 0.94 |
-| code | 2,048 | 3 | 256 | 56.97 | **63.25** | 44.12 | 6.26 |
-| Korean summary | 2,048 | 3 | 256 | 50.77 | **51.75** | 35.40 | 6.27 |
-| code | 8,192 | 2 | 256 | 52.49 | **58.32** | 45.13 | 27.10 |
-| code | 16,384 | 2 | 256 | 44.39 | **51.20** | 43.83 | 58.37 |
-| code | 32,768 | 1 | 256 | 35.53 | **40.84** | 36.57 | 133.41 |
-| code | 65,536 | 1 | 256 | 24.92 | **28.97** | 25.35 | 335.26 |
-| code | 130,816 | 1 | 256 | 15.48 | **17.95** | 15.57 | 944.94 |
+| Input | Tokens in / out | Runs per setting | Baseline | Length-specific | Unified |
+|---|---:|---:|---:|---:|---:|
+| Chat | 201 / 42 | 3 | **67.86** | 63.82 | 43.18 |
+| Code | 2,048 / 256 | 3 | 56.97 | **63.25** | 44.12 |
+| Korean summary | 2,048 / 256 | 3 | 50.77 | **51.75** | 35.40 |
+| Code | 8,192 / 256 | 2 | 52.49 | **58.32** | 45.13 |
+| Code | 16,384 / 256 | 2 | 44.39 | **51.20** | 43.83 |
+| Code | 32,768 / 256 | 1 | 35.53 | **40.84** | 36.57 |
+| Code | 65,536 / 256 | 1 | 24.92 | **28.97** | 25.35 |
+| Code | 130,816 / 256 | 1 | 15.48 | **17.95** | 15.57 |
 
-**B1** is the C4 baseline with native three-token multi-token prediction (MTP3). **P2** uses selected kernels with Lookup off and switches profiles above 64K. **P5** uses a single configuration with shared draft weights and Lookup. Each column uses the same input IDs for a given row. Some controls come from earlier sessions. The P5 column changes several settings together. [Full comparison](data/p5/comparisons.csv) · [First output differences](data/p5/first-differences.csv)
+Values are median tokens/s after the first token. Some rows reuse earlier runs with matching inputs. The length-specific settings led on seven inputs. The original baseline won the short chat. The unified build changed several settings at once. [Configuration details and TTFT](docs/06-integration.md) · [CSV](data/p5/comparisons.csv)
 
-P2 was faster than P5 on all eight inputs. B1 won the short chat. At 128K, a separate [controlled P2 comparison](reports/p2.md) measured **15.511 → 17.950 tok/s**, with one request per arm. The first generated difference was at token 98. Prefill dominated the request and total engine time moved only from 958.85 to 957.80 seconds. Treat the 32K–128K rows as individual observations.
+**Why 15.72% and 15.96% both appear at 128K.** The first chart holds the AR changes constant and compares 15.511 → 17.950 tokens/s (+15.72%). The table compares the original baseline with the final selection (+15.96% from unrounded rates). In the controlled pair, first-token latency was about 943 seconds. Total engine time fell just **1.05 seconds** over the 256-token completion. The outputs first differed at token 98.
 
-## Using the archive
+## Read the study
+
+1. [Why one MI50, 27B parameters and 128K context](docs/01-background.md)
+2. [How we fit the model and controlled measurement noise](docs/02-baseline-and-methodology.md)
+3. [AR profiling and the cost of sharing KV reads](docs/03-ar-optimization.md)
+4. [MTP verification, vocabulary traffic and the short-chat regression](docs/04-mtp-optimization.md)
+5. [Lookup, a state handoff bug and the cost of reasoning](docs/05-lookup-decoding.md)
+6. [One configuration or two](docs/06-integration.md)
+7. [Quality checks, token drift and open questions](docs/07-quality-and-limitations.md)
+
+[58 experiments](reports/experiments.md) · [18 campaigns](reports/campaigns.md) · [Early measurements in Korean](reports/early-tables.ko.md) · [Code and patch status](code/README.md)
+
+## Verification
 
 ```sh
 git clone https://github.com/junsulee119/VegaForge.git
 cd VegaForge
 python verify.py
+python make_figures.py --check
 ```
 
-Python 3.10+ with the standard library suffices. This checks the published data and recomputes key comparisons without a GPU. There is no complete engine build, model, or raw prompt corpus here.
+Both checks use Python 3.10+ and the standard library. They recompute published aggregates and regenerate the figures in memory. To write the SVGs, run `python make_figures.py`.
 
-The research track closed on 8 December 2026 with P2 and Lookup off as the reference for future comparisons. P4 and P6 were skipped. Long-context quality evaluation ended early. The archive makes no production or output-equivalence claim. These results belong to the historical builds documented here. The [later port](code/probe) has only been checked on the host.
-
-[Scope and credits](NOTICE.md)
+**Scope.** The September–December 2026 study used one active request on a local vLLM 0.29 gfx906 build. Long-context quality testing ended early. The [later source port](code/README.md) has only host checks. The archive excludes model weights, prompts, completions, private logs and full engine builds. [Credits](NOTICE.md)

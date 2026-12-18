@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 491" width="1040" height="491" role="img" aria-labelledby="title desc">
+<title id="title">A faster answer can have little effect on full generation</title><desc id="desc">Three diagnostic pairs. The right column shows reasoning tokens as a share of the original output.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="491.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="491.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   08   ·   LOOKUP AFTER THE STATE FIX</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">A faster answer can have little effect on full generation</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Three diagnostic pairs. The right column shows reasoning tokens as a share of the original output.</text>
+<rect x="40.00" y="143.00" width="16.00" height="16.00" fill="#3262A5" rx="2"/>
+<text x="65.00" y="156.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Overall speed change</text>
+<rect x="295.00" y="143.00" width="16.00" height="16.00" fill="#00796F" rx="2"/>
+<text x="320.00" y="156.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Answer speed change</text>
+<text x="782.00" y="156.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">Reasoning share</text>
+<line x1="744.00" y1="132.00" x2="744.00" y2="399.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="219.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">Code</text>
+<rect x="206.00" y="187.00" width="9.78" height="20.00" fill="#3262A5" rx="0"/>
+<text x="229.78" y="203.00" font-size="17" fill="#3262A5" font-weight="700" text-anchor="start">+1.88%</text>
+<rect x="206.00" y="219.00" width="4.37" height="20.00" fill="#00796F" rx="0"/>
+<text x="224.37" y="235.00" font-size="17" fill="#00796F" font-weight="700" text-anchor="start">+0.84%</text>
+<rect x="782.00" y="201.00" width="151.00" height="24.00" fill="#DDE7ED" rx="0"/>
+<rect x="782.00" y="201.00" width="82.28" height="24.00" fill="#435C70" rx="0"/>
+<text x="1007.00" y="219.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="end">54.5%</text>
+<text x="40.00" y="297.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">English fiction</text>
+<rect x="206.00" y="265.00" width="14.54" height="20.00" fill="#3262A5" rx="0"/>
+<text x="234.54" y="281.00" font-size="17" fill="#3262A5" font-weight="700" text-anchor="start">+2.80%</text>
+<rect x="206.00" y="297.00" width="412.34" height="20.00" fill="#00796F" rx="0"/>
+<text x="632.34" y="313.00" font-size="17" fill="#00796F" font-weight="700" text-anchor="start">+79.30%</text>
+<rect x="782.00" y="279.00" width="151.00" height="24.00" fill="#DDE7ED" rx="0"/>
+<rect x="782.00" y="279.00" width="140.88" height="24.00" fill="#435C70" rx="0"/>
+<text x="1007.00" y="297.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="end">93.3%</text>
+<text x="40.00" y="375.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="start">Korean guide</text>
+<rect x="204.38" y="343.00" width="1.62" height="20.00" fill="#B34224" rx="0"/>
+<text x="220.00" y="359.00" font-size="17" fill="#B34224" font-weight="700" text-anchor="start">-0.31%</text>
+<rect x="203.97" y="375.00" width="2.03" height="20.00" fill="#B34224" rx="0"/>
+<text x="220.00" y="391.00" font-size="17" fill="#B34224" font-weight="700" text-anchor="start">-0.39%</text>
+<rect x="782.00" y="357.00" width="151.00" height="24.00" fill="#DDE7ED" rx="0"/>
+<rect x="782.00" y="357.00" width="26.82" height="24.00" fill="#435C70" rx="0"/>
+<text x="1007.00" y="375.00" font-size="17" fill="#122B40" font-weight="700" text-anchor="end">17.8%</text>
+<line x1="206.00" y1="181.00" x2="206.00" y2="399.00" stroke="#435C70" stroke-width="1" stroke-dasharray="none"/>
+<line x1="40.00" y1="436.00" x2="1000.00" y2="436.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="469.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">Code used a matched build. Fiction and guide reuse earlier OFF runs. All three use a single pair per input.</text>
+</g>
+</svg>

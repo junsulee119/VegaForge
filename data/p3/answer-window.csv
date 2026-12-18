@@ -1,0 +1,7 @@
+workload,lookup,comparison,total_tokens,thinking_tokens,answer_tokens,overall_tg,answer_tg,answer_measurement,e2e_seconds
+Code,off,same build,35423,19303,16118,42.55118942644775,44.77981452988632,cycle counters,
+Code,on,same build,34480,18824,15654,43.35123104649232,45.15639238349774,cycle counters,
+English fiction,off,archived off,4355,4063,290,37.94199524201257,53.53097723885593,stream window,115.31100010871887
+English fiction,on,archived off,4646,4332,312,39.00291790382629,95.97899568253548,stream window,119.65324926376343
+Korean guide,off,archived off,1036,184,850,34.627151669646835,32.87246669081183,stream window,30.609485626220703
+Korean guide,on,archived off,1036,184,850,34.5191375018715,32.74416774449024,stream window,30.70548391342163

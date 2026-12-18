@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 553" width="1040" height="553" role="img" aria-labelledby="title desc">
+<title id="title">Code generation sped up while short chat slowed down</title><desc id="desc">Change in tokens/s against each mode’s own control. One active request, up to 256 output tokens.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="553.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="553.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   05   ·   DECODE THROUGHPUT</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">Code generation sped up while short chat slowed down</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Change in tokens/s against each mode’s own control. One active request, up to 256 output tokens.</text>
+<rect x="40.00" y="140.00" width="16.00" height="16.00" fill="#3262A5" rx="2"/>
+<text x="65.00" y="153.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Autoregressive</text>
+<rect x="252.00" y="140.00" width="16.00" height="16.00" fill="#00796F" rx="2"/>
+<text x="277.00" y="153.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">MTP3</text>
+<rect x="412.00" y="140.00" width="16.00" height="16.00" fill="#B34224" rx="2"/>
+<text x="437.00" y="153.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Slowdown</text>
+<text x="997.00" y="153.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="end">Higher is faster</text>
+<line x1="90.00" y1="404.75" x2="1005.00" y2="404.75" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="409.75" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">-5%</text>
+<line x1="90.00" y1="357.00" x2="1005.00" y2="357.00" stroke="#435C70" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="362.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">0%</text>
+<line x1="90.00" y1="309.25" x2="1005.00" y2="309.25" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="314.25" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">5%</text>
+<line x1="90.00" y1="261.50" x2="1005.00" y2="261.50" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="266.50" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">10%</text>
+<line x1="90.00" y1="213.75" x2="1005.00" y2="213.75" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="77.00" y="218.75" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">15%</text>
+<text x="126.00" y="347.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n/a</text>
+<rect x="164.00" y="357.00" width="40.00" height="58.36" fill="#B34224" rx="1"/>
+<text x="184.00" y="434.36" font-size="17" fill="#B34224" font-weight="700" text-anchor="middle">-6.1</text>
+<text x="155.00" y="460.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="middle">Chat</text>
+<text x="155.00" y="484.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n = 3</text>
+<rect x="236.00" y="352.98" width="40.00" height="4.02" fill="#3262A5" rx="1"/>
+<text x="256.00" y="342.98" font-size="17" fill="#3262A5" font-weight="700" text-anchor="middle">+0.4</text>
+<rect x="294.00" y="269.77" width="40.00" height="87.23" fill="#00796F" rx="1"/>
+<text x="314.00" y="259.77" font-size="17" fill="#00796F" font-weight="700" text-anchor="middle">+9.1</text>
+<text x="285.00" y="460.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="middle">2K code</text>
+<text x="285.00" y="484.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n = 3</text>
+<rect x="366.00" y="354.73" width="40.00" height="2.27" fill="#3262A5" rx="1"/>
+<text x="386.00" y="344.73" font-size="17" fill="#3262A5" font-weight="700" text-anchor="middle">+0.2</text>
+<rect x="424.00" y="340.37" width="40.00" height="16.63" fill="#00796F" rx="1"/>
+<text x="444.00" y="330.37" font-size="17" fill="#00796F" font-weight="700" text-anchor="middle">+1.7</text>
+<text x="415.00" y="460.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="middle">2K Korean</text>
+<text x="415.00" y="484.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n = 3</text>
+<rect x="496.00" y="338.86" width="40.00" height="18.14" fill="#3262A5" rx="1"/>
+<text x="516.00" y="328.86" font-size="17" fill="#3262A5" font-weight="700" text-anchor="middle">+1.9</text>
+<rect x="554.00" y="225.96" width="40.00" height="131.04" fill="#00796F" rx="1"/>
+<text x="574.00" y="215.96" font-size="17" fill="#00796F" font-weight="700" text-anchor="middle">+13.7</text>
+<text x="545.00" y="460.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="middle">16K</text>
+<text x="545.00" y="484.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n = 2</text>
+<rect x="626.00" y="352.15" width="40.00" height="4.85" fill="#3262A5" rx="1"/>
+<text x="646.00" y="342.15" font-size="17" fill="#3262A5" font-weight="700" text-anchor="middle">+0.5</text>
+<rect x="684.00" y="233.37" width="40.00" height="123.63" fill="#00796F" rx="1"/>
+<text x="704.00" y="223.37" font-size="17" fill="#00796F" font-weight="700" text-anchor="middle">+12.9</text>
+<text x="675.00" y="460.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="middle">32K</text>
+<text x="675.00" y="484.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n = 1</text>
+<rect x="756.00" y="324.70" width="40.00" height="32.30" fill="#3262A5" rx="1"/>
+<text x="776.00" y="314.70" font-size="17" fill="#3262A5" font-weight="700" text-anchor="middle">+3.4</text>
+<rect x="814.00" y="204.87" width="40.00" height="152.13" fill="#00796F" rx="1"/>
+<text x="834.00" y="194.87" font-size="17" fill="#00796F" font-weight="700" text-anchor="middle">+15.9</text>
+<text x="805.00" y="460.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="middle">64K</text>
+<text x="805.00" y="484.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n = 1</text>
+<rect x="886.00" y="286.37" width="40.00" height="70.63" fill="#3262A5" rx="1"/>
+<text x="906.00" y="276.37" font-size="17" fill="#3262A5" font-weight="700" text-anchor="middle">+7.4</text>
+<rect x="944.00" y="206.83" width="40.00" height="150.17" fill="#00796F" rx="1"/>
+<text x="964.00" y="196.83" font-size="17" fill="#00796F" font-weight="700" text-anchor="middle">+15.7</text>
+<text x="935.00" y="460.00" font-size="18" fill="#122B40" font-weight="700" text-anchor="middle">128K</text>
+<text x="935.00" y="484.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="middle">n = 1</text>
+<line x1="40.00" y1="498.00" x2="1000.00" y2="498.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="531.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">n is requests per arm. Chat used 201 input tokens. The 128K total includes 130,816 input and 256 output tokens.</text>
+</g>
+</svg>

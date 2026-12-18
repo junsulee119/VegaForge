@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 536" width="1040" height="536" role="img" aria-labelledby="title desc">
+<title id="title">Direct FP16 paid off when six heads shared reads</title><desc id="desc">Reduction in time for the named operation. Bars to the left of zero indicate a slowdown.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="536.00" fill="#FFFFFF" rx="0"/>
+<rect x="0.00" y="0.00" width="8.00" height="536.00" fill="#00796F" rx="0"/>
+<text x="40.00" y="36.00" font-size="16" fill="#00796F" font-weight="700" text-anchor="start">VEGAFORGE   /   04   ·   MTP KERNEL CHANGES</text>
+<text x="1000.00" y="36.00" font-size="16" fill="#435C70" font-weight="400" text-anchor="end">MI50   ·   32 GB   /   gfx906</text>
+<text x="40.00" y="79.00" font-size="32" fill="#122B40" font-weight="700" text-anchor="start">Direct FP16 paid off when six heads shared reads</text>
+<text x="40.00" y="111.00" font-size="19" fill="#435C70" font-weight="400" text-anchor="start">Reduction in time for the named operation. Bars to the left of zero indicate a slowdown.</text>
+<text x="40.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Change</text>
+<text x="330.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="start">Test</text>
+<text x="648.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="middle">0</text>
+<text x="1000.00" y="158.00" font-size="17" fill="#435C70" font-weight="700" text-anchor="end">Time saved</text>
+<rect x="30.00" y="173.00" width="980.00" height="42.00" fill="#F3F7FA" rx="3"/>
+<text x="40.00" y="200.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Reduced draft vocabulary</text>
+<text x="330.00" y="200.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">64K trace</text>
+<rect x="648.00" y="184.00" width="195.27" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="200.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+44.89%</text>
+<text x="40.00" y="246.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Direct FP16, one head</text>
+<text x="330.00" y="246.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed 64K</text>
+<rect x="565.76" y="230.00" width="82.24" height="20.00" fill="#B34224" rx="0"/>
+<text x="1000.00" y="246.00" font-size="19" fill="#B34224" font-weight="700" text-anchor="end">-18.91%</text>
+<rect x="30.00" y="265.00" width="980.00" height="42.00" fill="#F3F7FA" rx="3"/>
+<text x="40.00" y="292.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Direct FP16, six heads</text>
+<text x="330.00" y="292.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">64K trace</text>
+<rect x="648.00" y="276.00" width="96.08" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="292.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+22.09%</text>
+<text x="40.00" y="338.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Six draft heads</text>
+<text x="330.00" y="338.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">64K trace</text>
+<rect x="648.00" y="322.00" width="33.11" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="338.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+7.61%</text>
+<rect x="30.00" y="357.00" width="980.00" height="42.00" fill="#F3F7FA" rx="3"/>
+<text x="40.00" y="384.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Smaller K tile, output</text>
+<text x="330.00" y="384.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">fixed M4</text>
+<rect x="502.94" y="368.00" width="145.06" height="20.00" fill="#B34224" rx="0"/>
+<text x="1000.00" y="384.00" font-size="19" fill="#B34224" font-weight="700" text-anchor="end">-33.35%</text>
+<text x="40.00" y="430.00" font-size="18" fill="#122B40" font-weight="400" text-anchor="start">Fused GDN norm and gate</text>
+<text x="330.00" y="430.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">64K trace</text>
+<rect x="648.00" y="414.00" width="263.50" height="20.00" fill="#00796F" rx="0"/>
+<text x="1000.00" y="430.00" font-size="19" fill="#00796F" font-weight="700" text-anchor="end">+60.57%</text>
+<line x1="648.00" y1="168.00" x2="648.00" y2="454.00" stroke="#435C70" stroke-width="1.4" stroke-dasharray="none"/>
+<line x1="40.00" y1="481.00" x2="1000.00" y2="481.00" stroke="#DDE7ED" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="514.00" font-size="17" fill="#435C70" font-weight="400" text-anchor="start">Fixed inputs use paired microbenchmarks. Traces compare mean times in requests with 65,536 input tokens.</text>
+</g>
+</svg>
