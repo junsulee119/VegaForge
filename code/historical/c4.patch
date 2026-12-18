@@ -1,0 +1,214 @@
+--- q_gemm.original.hip
++++ q_gemm.candidate.hip
+@@ -263,6 +263,191 @@
+     atomicAdd(out, result01);
+     atomicAdd(out + 1, result23);
+   }
++}
++
++// VegaForge experiment: M4-only; original M1 and other paths unchanged.
++template <int NT, bool PREFETCH, bool PARTIAL>
++__launch_bounds__(NT)
++__global__ void vf_m4_awq_kernel(
++    const half* __restrict__ a, const uint32_t* __restrict__ b_q_weight,
++    const uint32_t* __restrict__ b_gptq_qzeros,
++    const half* __restrict__ b_gptq_scales, half* __restrict__ c,
++    const int size_m, const int size_n, const int size_k, const int groups,
++    const bool use_v2_format, const int* __restrict__ b_q_perm) {
++  MatrixView_half a_(a, size_m, size_k);
++  MatrixView_half_rw c_(c, size_m, size_n);
++  MatrixView_q4_row b_gptq_qzeros_(b_gptq_qzeros, groups, size_n);
++  MatrixView_half b_gptq_scales_(b_gptq_scales, groups, size_n);
++
++  // GPTQv2 and GPTQv1 handles zero points differently
++  int zero_offset = use_v2_format ? 0 : 1;
++
++  auto t = threadIdx.x;
++
++  // Block
++  auto offset_n = blockIdx.x * NT * 4;
++  auto offset_m = blockIdx.y * 4;
++  auto offset_k = blockIdx.z * BLOCK_KN_SIZE;
++
++  int end_k = min(offset_k + BLOCK_KN_SIZE, size_k);
++
++  int n = offset_n + t * 4;
++
++  // Preload block_a
++  __shared__ half block_a[4][BLOCK_KN_SIZE];
++
++  for (int load_k = t; offset_k + load_k < end_k; load_k += NT) {
++    for (int m = 0; m < 4; ++m) {
++      const half* a_ptr = a_.item_ptr(offset_m + m, 0);
++      half* block_a_ptr = block_a[m];
++
++      half a0;
++      if (b_q_perm)
++        a0 = a_ptr[b_q_perm[offset_k + load_k]];
++      else
++        a0 = a_ptr[offset_k + load_k];
++      block_a_ptr[load_k] = a0;
++    }
++  }
++
++  // Zero output
++  if (n >= size_n) return;
++
++  if (!PARTIAL && blockIdx.z == 0) {
++    for (int m = 0; m < 4; m++)
++      *((uint64_t*)c_.item_ptr(offset_m + m, n)) = 0;
++  }
++
++  __syncthreads();
++
++  // Find initial group
++  int groupsize = size_k / groups;
++  int group = offset_k / groupsize;
++  int nextgroup = offset_k + groupsize;
++
++  // a, b offset
++  int qk = offset_k / (32 / 4);
++
++  const uint32_t* b_ptr = b_q_weight + qk * size_n + n;
++  const half* a_ptr = &block_a[0][0];
++  int a_stride = BLOCK_KN_SIZE;
++
++  // Initial group
++  int zeros[4];
++  float scales[4];
++  half2 z1z16[4][2];
++  half2 y1y16[4][2];
++  b_gptq_qzeros_.item4(zeros, group, n);
++  b_gptq_scales_.item4_f(scales, group, n);
++  dequant_4bit_8_prep_zero(zeros[0] + zero_offset, z1z16[0], y1y16[0]);
++  dequant_4bit_8_prep_zero(zeros[1] + zero_offset, z1z16[1], y1y16[1]);
++  dequant_4bit_8_prep_zero(zeros[2] + zero_offset, z1z16[2], y1y16[2]);
++  dequant_4bit_8_prep_zero(zeros[3] + zero_offset, z1z16[3], y1y16[3]);
++
++  // Column result
++  float block_c[4][4] = {};
++
++  // Dequantize and multiply
++  int k = offset_k;
++  while (k < end_k) {
++    if (k == nextgroup) {
++      group++;
++      nextgroup += groupsize;
++      b_gptq_qzeros_.item4(zeros, group, n);
++      b_gptq_scales_.item4_f(scales, group, n);
++      dequant_4bit_8_prep_zero(zeros[0] + zero_offset, z1z16[0], y1y16[0]);
++      dequant_4bit_8_prep_zero(zeros[1] + zero_offset, z1z16[1], y1y16[1]);
++      dequant_4bit_8_prep_zero(zeros[2] + zero_offset, z1z16[2], y1y16[2]);
++      dequant_4bit_8_prep_zero(zeros[3] + zero_offset, z1z16[3], y1y16[3]);
++    }
++
++int4 ahead[4];
++    if constexpr (PREFETCH) {
++#pragma unroll
++      for (int j = 0; j < 4; j++)
++        ahead[j] = *reinterpret_cast<const int4*>(b_ptr + j * size_n);
++    }
++#pragma unroll
++    for (int j = 0; j < 4; j++) {
++      int4 load_int4;
++      if constexpr (PREFETCH) load_int4 = ahead[j];
++      else load_int4 = *reinterpret_cast<const int4*>(b_ptr);
++
++      half2 dq[4][4];
++      dequant_4bit_8_gptq(load_int4.x, dq[0], z1z16[0], y1y16[0], size_n,
++                          false);
++      dequant_4bit_8_gptq(load_int4.y, dq[1], z1z16[1], y1y16[1], size_n,
++                          false);
++      dequant_4bit_8_gptq(load_int4.z, dq[2], z1z16[2], y1y16[2], size_n,
++                          false);
++      dequant_4bit_8_gptq(load_int4.w, dq[3], z1z16[3], y1y16[3], size_n,
++                          false);
++
++#pragma unroll
++      for (int m = 0; m < 4; m++) {
++        block_c[m][0] = fma(dot22_8_f(dq[0], a_ptr + m * a_stride), scales[0],
++                            block_c[m][0]);
++        block_c[m][1] = fma(dot22_8_f(dq[1], a_ptr + m * a_stride), scales[1],
++                            block_c[m][1]);
++        block_c[m][2] = fma(dot22_8_f(dq[2], a_ptr + m * a_stride), scales[2],
++                            block_c[m][2]);
++        block_c[m][3] = fma(dot22_8_f(dq[3], a_ptr + m * a_stride), scales[3],
++                            block_c[m][3]);
++      }
++
++      b_ptr += size_n;
++      a_ptr += 8;
++    }
++
++    k += 32;
++  }
++
++  for (int m = 0; m < 4; m++) {
++    half2* out = (half2*)c_.item_ptr(offset_m + m, n);
++    half2 result01 = __halves2half2(__float2half_rn(block_c[m][0]),
++                                    __float2half_rn(block_c[m][1]));
++    half2 result23 = __halves2half2(__float2half_rn(block_c[m][2]),
++                                    __float2half_rn(block_c[m][3]));
++    if constexpr (PARTIAL) {
++      half2* partial = reinterpret_cast<half2*>(
++          c + (blockIdx.z * 4 + m) * size_n + n);
++      partial[0] = result01;
++      partial[1] = result23;
++    } else {
++      atomicAdd(out, result01);
++      atomicAdd(out + 1, result23);
++    }
++  }
++}
++
++template <bool PARTIAL>
++void vf_m4_launch(int variant, const half* a, const uint32_t* w,
++                  const uint32_t* z, const half* s, half* c, int n, int k,
++                  int groups, bool v2, const int* perm, hipStream_t stream) {
++#define VF_LAUNCH(ID, NT, PREF) \
++  case ID: vf_m4_awq_kernel<NT, PREF, PARTIAL><<<dim3(n/(NT*4),1,k/256),dim3(NT),0,stream>>>(a,w,z,s,c,4,n,k,groups,v2,perm); break;
++  switch (variant) {
++    VF_LAUNCH(1,256,false)
++    VF_LAUNCH(2,128,false)
++    VF_LAUNCH(3,64,false)
++    VF_LAUNCH(4,256,true)
++    VF_LAUNCH(5,128,true)
++  }
++#undef VF_LAUNCH
++}
++
++extern "C" int vf_m4_bench(int variant, bool partial, const half* a,
++    const uint32_t* w, const uint32_t* z, const half* s, half* c,
++    int n, int k, int groups, hipStream_t stream) {
++  if (variant < 0 || variant > 5 || n % 1024 || k % 256 || k/groups != 32)
++    return hipErrorInvalidValue;
++  if (variant == 0 && !partial)
++    gemm_half_q_half_gptq_4bit_kernel<true,4><<<dim3(n/1024,1,k/256),dim3(256),0,stream>>>(a,w,z,s,c,4,n,k,groups,true,nullptr);
++  else if (partial)
++    vf_m4_launch<true>(variant ? variant : 1,a,w,z,s,c,n,k,groups,true,nullptr,stream);
++  else
++    vf_m4_launch<false>(variant,a,w,z,s,c,n,k,groups,true,nullptr,stream);
++  return hipGetLastError();
+ }
+ 
+ template <bool first_block, int m_count>
+@@ -714,6 +899,19 @@
+       // ("gfx906:sramecc+:xnack+"), so match the prefix, not equality.
+       return strncmp(prop.gcnArchName, "gfx906", 6) == 0;
+     }();
++
++    static const int vf_variant = [] {
++      const char* value = getenv("VLLM_GFX906_M4_CANDIDATE");
++      return value ? atoi(value) : 0;
++    }();
++    if (gfx906 && vf_variant >= 1 && vf_variant <= 5 && bit == 4 &&
++        m_count == 4 && size_m == 4 && size_n % 1024 == 0 &&
++        size_k % 256 == 0 && size_k / groups == 32 && b_q_perm == nullptr) {
++      vf_m4_launch<false>(vf_variant, a, b_q_weight, b_gptq_qzeros,
++          b_gptq_scales, c, size_n, size_k, groups, use_v2_format, nullptr,
++          get_current_cuda_stream());
++      return;
++    }
+     if (gfx906 && m_count == 1 && bit == 4 &&
+         (getenv("VLLM_GFX906_QGEMM_M1_MAXILP") == nullptr ||
+          strcmp(getenv("VLLM_GFX906_QGEMM_M1_MAXILP"), "0") != 0)) {

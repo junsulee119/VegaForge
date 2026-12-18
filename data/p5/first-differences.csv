@@ -1,0 +1,17 @@
+fixture,repeat,B1_to_P5,P2_to_P5,B1_to_P2
+pilot-dialogue-revision-off-greedy,1,,,
+pilot-dialogue-revision-off-greedy,2,,,
+pilot-dialogue-revision-off-greedy,3,,,
+legacy-2048,1,,,
+legacy-2048,2,26,,26
+legacy-2048,3,,,
+project-korean-2048,1,,,
+project-korean-2048,2,,,
+project-korean-2048,3,,,
+legacy-8192,1,236,236,
+legacy-8192,2,236,236,
+legacy-16384,1,,,
+legacy-16384,2,,,
+legacy-32768,1,,,
+legacy-65536,1,,,
+legacy-130816,1,,98,98

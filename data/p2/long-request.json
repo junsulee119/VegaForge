@@ -1,0 +1,26 @@
+{
+  "control": {
+    "engine_seconds": {
+      "decode": 16.43977367200023,
+      "prefill": 942.3766276459992,
+      "ttft": 942.4091920852661,
+      "e2e": 958.8486964702606
+    },
+    "drafts": 76,
+    "proposed": 228,
+    "accepted": 179,
+    "decode_ms_per_draft": 216.31281147368722
+  },
+  "bundle": {
+    "engine_seconds": {
+      "decode": 14.205923210000037,
+      "prefill": 943.5577417519999,
+      "ttft": 943.5898540019989,
+      "e2e": 957.7954151630402
+    },
+    "drafts": 76,
+    "proposed": 228,
+    "accepted": 179,
+    "decode_ms_per_draft": 186.9200422368426
+  }
+}

@@ -1,0 +1,102 @@
+--- a/direct_f16.hip
++++ b/direct_f16.hip
+@@ -16,21 +16,29 @@
+     float scale;
+ };
+ 
++// The query offsets and KV length are live device buffers, including on replay.
++extern "C" __host__ __device__ int vf_verify_visible_length(
++        int row, int width, int begin, int end, int seq_len) {
++    if (begin < 0 || end > width || row < begin || row >= end || seq_len < end - begin)
++        return 0;
++    return seq_len - (end - row - 1);
++}
++
+ // One block handles one query head and one contiguous split. Eight lanes
+ // cooperate on each K dot product, then coalesced V reads reuse shared scores.
+ // F32 accumulation and softmax; inputs and the existing cache remain F16.
+ template<int TILE>
+-__global__ __launch_bounds__(256) void vf_direct_f16(Args a) {
++__global__ __launch_bounds__(256) void vf_verify_paged_f16(Args a, const int32_t *query_starts) {
+     const int h = blockIdx.x;
+     const int b = blockIdx.z;
+     const int s = blockIdx.y;
+     const int t = threadIdx.x;
+     const int kh = h / (a.hq / a.hkv);
+-    const int len = a.lens[b];
++    const int len = vf_verify_visible_length(b, a.batches, query_starts[0], query_starts[1], a.lens[0]);
+     const int span = ((len + a.splits - 1) / a.splits + 31) / 32 * 32;
+     const int lo = s * span;
+     const int hi = min(len, lo + span);
+-    __shared__ float logits[TILE], prob[TILE], work[4], rescale;
++    __shared__ float logits[TILE], prob[TILE], wave_max[4], wave_sum[4], rescale;
+     __shared__ float reduction[8][264];
+     float acc[8] = {};
+     float m = -FLT_MAX;
+@@ -47,7 +55,7 @@
+             const int pos = start + r;
+             float dot = 0.f;
+             if (pos < hi) {
+-                const int page = a.bt[b * a.bts + pos / a.block];
++                const int page = a.bt[pos / a.block];
+                 const half *k = a.k + page * a.ks0 + (pos % a.block) * a.ks1 + kh * a.ks2;
+                 #pragma unroll
+                 for (int j = 0; j < 4; ++j) {
+@@ -66,24 +74,24 @@
+         float local = t < TILE ? logits[t] : -FLT_MAX;
+         #pragma unroll
+         for (int d = 32; d; d >>= 1) local = fmaxf(local, __shfl_xor(local, d, 64));
+-        if ((t & 63) == 0) work[t / 64] = local;
++        if ((t & 63) == 0) wave_max[t / 64] = local;
+         __syncthreads();
+-        const float next = fmaxf(m, fmaxf(fmaxf(work[0], work[1]), fmaxf(work[2], work[3])));
++        const float next = fmaxf(m, fmaxf(fmaxf(wave_max[0], wave_max[1]), fmaxf(wave_max[2], wave_max[3])));
+         const float old = __expf(m - next);
+         if (t == 0) rescale = old;
+         float p = t < TILE && start + t < hi ? __expf(logits[t] - next) : 0.f;
+         if (t < TILE) prob[t] = p;
+         #pragma unroll
+         for (int d = 32; d; d >>= 1) p += __shfl_xor(p, d, 64);
+-        if ((t & 63) == 0) work[t / 64] = p;
++        if ((t & 63) == 0) wave_sum[t / 64] = p;
+         __syncthreads();
+-        l = l * old + ((work[0] + work[1]) + (work[2] + work[3]));
++        l = l * old + ((wave_sum[0] + wave_sum[1]) + (wave_sum[2] + wave_sum[3]));
+         m = next;
+         #pragma unroll
+         for (int j = 0; j < 8; ++j) acc[j] *= rescale;
+         for (int r = t / 32; r < TILE && start + r < hi; r += 8) {
+             const int pos = start + r;
+-            const int page = a.bt[b * a.bts + pos / a.block];
++            const int page = a.bt[pos / a.block];
+             const half *v = a.v + page * a.vs0 + (pos % a.block) * a.vs1 + kh * a.vs2;
+             union alignas(16) Pack { uint4 bits; half values[8]; } pack;
+             pack.bits = *reinterpret_cast<const uint4 *>(v + (t % 32) * 8);
+@@ -108,7 +116,7 @@
+     }
+ }
+ 
+-__global__ __launch_bounds__(256) void vf_f16_combine(Args a) {
++__global__ __launch_bounds__(256) void vf_verify_f16_combine(Args a) {
+     const int row = blockIdx.x;
+     const int t = threadIdx.x;
+     float m = -FLT_MAX;
+@@ -123,12 +131,15 @@
+     a.out[row * 256 + t] = d > 0.f ? n / d : 0.f;
+ }
+ 
+-extern "C" int vf_f16_launch(const Args *args, void *stream) {
++extern "C" int vf_verify_launch(const Args *args, const int32_t *query_starts, void *stream) {
++    if (!args || !query_starts || args->batches < 2 || args->batches > 4 ||
++        args->hq != 24 || args->hkv != 4 || args->splits != 16 || args->block < 1)
++        return hipErrorInvalidValue;
+     Args a = *args;
+     hipStream_t st = reinterpret_cast<hipStream_t>(stream);
+-    vf_direct_f16<128><<<dim3(a.hq, a.splits, a.batches), 256, 0, st>>>(a);
++    vf_verify_paged_f16<128><<<dim3(a.hq, a.splits, a.batches), 256, 0, st>>>(a, query_starts);
+     hipError_t status = hipGetLastError();
+     if (status != hipSuccess) return status;
+-    vf_f16_combine<<<a.batches * a.hq, 256, 0, st>>>(a);
++    vf_verify_f16_combine<<<a.batches * a.hq, 256, 0, st>>>(a);
+     return hipGetLastError();
+ }

@@ -1,0 +1,147 @@
+diff --git a/csrc/quantization/gptq/q_gemm.cu b/csrc/quantization/gptq/q_gemm.cu
+index 9b3a68f9..a6270a8e 100644
+--- a/csrc/quantization/gptq/q_gemm.cu
++++ b/csrc/quantization/gptq/q_gemm.cu
+@@ -8,6 +8,8 @@ https://github.com/qwopqwop200/GPTQ-for-LLaMa
+ 
+ #include <cstdint>
+ #include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ 
+ #include "../../torch_utils.h"
+ #include <torch/csrc/stable/ops.h>
+@@ -124,7 +126,7 @@ typedef void (*fp_gemm_half_q_half_gptq_kernel)(const half*, const uint32_t*,
+ // to dot22_8_f above (copied as dot22_8_f_m1mi there). A one-sided edit
+ // silently changes M=1 gfx906 numerics/perf. See the SYNCHRONIZATION
+ // WARNING in the header of q_gemm_m1_maxilp.cu.
+-template <bool first_block, int m_count>
++template <bool first_block, int m_count, bool prefetch_m4 = false>
+ __launch_bounds__(BLOCK_KN_SIZE)
+ __global__ void gemm_half_q_half_gptq_4bit_kernel(
+     const half* __restrict__ a, const uint32_t* __restrict__ b_q_weight,
+@@ -214,10 +216,23 @@ __global__ void gemm_half_q_half_gptq_4bit_kernel(
+       dequant_4bit_8_prep_zero(zeros[3] + zero_offset, z1z16[3], y1y16[3]);
+     }
+ 
++    // Issue the four packed weight loads before dequantization. Only the
++    // full M=4 specialization opts in. The M=1 twin always uses the fallback.
++    static_assert(!prefetch_m4 || m_count == 4);
++    int4 ahead[4];
++    if constexpr (prefetch_m4) {
++#pragma unroll
++      for (int j = 0; j < 4; ++j)
++        ahead[j] = *reinterpret_cast<const int4*>(b_ptr + j * size_n);
++    }
++
+ #pragma unroll
+     for (int j = 0; j < 4; j++) {
+-      const int4* b_ptr4 = (int4*)b_ptr;
+-      int4 load_int4 = *b_ptr4;
++      int4 load_int4;
++      if constexpr (prefetch_m4)
++        load_int4 = ahead[j];
++      else
++        load_int4 = *reinterpret_cast<const int4*>(b_ptr);
+ 
+       half2 dq[4][4];
+       dequant_4bit_8_gptq(load_int4.x, dq[0], z1z16[0], y1y16[0], size_n,
+@@ -673,7 +688,8 @@ void gemm_half_q_half_cuda_part(const half* a, const uint32_t* b_q_weight,
+                                 const uint32_t* b_gptq_qzeros,
+                                 const half* b_gptq_scales, half* c, int size_m,
+                                 int size_n, int size_k, int m_count, int groups,
+-                                bool use_v2_format, int bit) {
++                                bool use_v2_format, int bit,
++                                bool whole_m4 = false) {
+   // gfx906: M=1 4-bit takes the max-ilp-scheduled kernel
+   // (q_gemm_m1_maxilp.cu -- SYNC-COPY twin of the 4-bit kernel above);
+   // M>=2 shapes regressed under max-ilp and keep the unflagged kernel.
+@@ -692,6 +708,25 @@ void gemm_half_q_half_cuda_part(const half* a, const uint32_t* b_q_weight,
+       // ("gfx906:sramecc+:xnack+"), so match the prefix, not equality.
+       return strncmp(prop.gcnArchName, "gfx906", 6) == 0;
+     }();
++    // The tail of M=12/20/28 also reaches this function with size_m=4.
++    // Only select the new kernel for an entire four-row input.
++    if (gfx906 && whole_m4 && m_count == 4 && size_m == 4 && bit == 4 &&
++        use_v2_format && size_n > 0 && size_n % (4 * BLOCK_KN_SIZE) == 0 &&
++        size_k > 0 && size_k % BLOCK_KN_SIZE == 0 && groups == size_k / 32) {
++      static const bool enabled = [] {
++        const char* flag = std::getenv("VLLM_GFX906_QGEMM_M4_PREFETCH");
++        return flag && std::strcmp(flag, "1") == 0;
++      }();
++      if (enabled) {
++        const dim3 grid(size_n / (4 * BLOCK_KN_SIZE), 1, size_k / BLOCK_KN_SIZE);
++        const cudaStream_t stream = get_current_cuda_stream();
++        gemm_half_q_half_gptq_4bit_kernel<true, 4, true>
++            <<<grid, BLOCK_KN_SIZE, 0, stream>>>(
++                a, b_q_weight, b_gptq_qzeros, b_gptq_scales, c, size_m,
++                size_n, size_k, groups, use_v2_format);
++        return;
++      }
++    }
+     if (gfx906 && m_count == 1 && bit == 4 &&
+         (getenv("VLLM_GFX906_QGEMM_M1_MAXILP") == nullptr ||
+          strcmp(getenv("VLLM_GFX906_QGEMM_M1_MAXILP"), "0") != 0)) {
+@@ -1416,7 +1451,7 @@ void gemm_half_q_half_cuda(cublasHandle_t cublas_handle, const half* a,
+       gemm_half_q_half_cuda_part(
+           a + last_chunk * size_k, b_q_weight, b_gptq_qzeros, b_gptq_scales,
+           c + last_chunk * size_n, last_chunk_size, size_n, size_k,
+-          last_chunk_size, groups, use_v2_format, bit);
++          last_chunk_size, groups, use_v2_format, bit, size_m == 4);
+     }
+   } else {
+     gemm_half_q_half_alt(a, b_q_weight, b_gptq_qzeros, b_gptq_scales, c, size_m,
+diff --git a/csrc/quantization/gptq/q_gemm_m1_maxilp.cu b/csrc/quantization/gptq/q_gemm_m1_maxilp.cu
+index d8b06e8a..84bc2608 100644
+--- a/csrc/quantization/gptq/q_gemm_m1_maxilp.cu
++++ b/csrc/quantization/gptq/q_gemm_m1_maxilp.cu
+@@ -77,7 +77,7 @@ static __forceinline__ __device__ float dot22_8_f_m1mi(
+ // SYNC-COPY (1/2): this kernel must stay in lockstep with
+ // gemm_half_q_half_gptq_4bit_kernel in q_gemm.cu (names aside).
+ // See the SYNCHRONIZATION WARNING in the header of this file.
+-template <int m_count>
++template <int m_count, bool prefetch_m4 = false>
+ __launch_bounds__(BLOCK_KN_SIZE)
+ __global__ void gemm_half_q_half_gptq_4bit_kernel_m1mi(
+     const half* __restrict__ a, const uint32_t* __restrict__ b_q_weight,
+@@ -167,10 +167,23 @@ __global__ void gemm_half_q_half_gptq_4bit_kernel_m1mi(
+       dequant_4bit_8_prep_zero(zeros[3] + zero_offset, z1z16[3], y1y16[3]);
+     }
+ 
++    // Issue the four packed weight loads before dequantization. Only the
++    // full M=4 specialization opts in. The M=1 twin always uses the fallback.
++    static_assert(!prefetch_m4 || m_count == 4);
++    int4 ahead[4];
++    if constexpr (prefetch_m4) {
++#pragma unroll
++      for (int j = 0; j < 4; ++j)
++        ahead[j] = *reinterpret_cast<const int4*>(b_ptr + j * size_n);
++    }
++
+ #pragma unroll
+     for (int j = 0; j < 4; j++) {
+-      const int4* b_ptr4 = (int4*)b_ptr;
+-      int4 load_int4 = *b_ptr4;
++      int4 load_int4;
++      if constexpr (prefetch_m4)
++        load_int4 = ahead[j];
++      else
++        load_int4 = *reinterpret_cast<const int4*>(b_ptr);
+ 
+       half2 dq[4][4];
+       dequant_4bit_8_gptq(load_int4.x, dq[0], z1z16[0], y1y16[0], size_n,
+diff --git a/vllm/envs.py b/vllm/envs.py
+index 7ca7e4fe..3e2bdb48 100755
+--- a/vllm/envs.py
++++ b/vllm/envs.py
+@@ -1565,6 +1565,10 @@ environment_variables: dict[str, Callable[[], Any]] = {
+     "VLLM_GFX906_PLE_STRICT": lambda: os.environ.get("VLLM_GFX906_PLE_STRICT", "0") == "1",
+     # q_gemm M1 max-ILP (C++ reader)
+     "VLLM_GFX906_QGEMM_M1_MAXILP": lambda: os.getenv("VLLM_GFX906_QGEMM_M1_MAXILP"),
++    # gfx906 4-row W4 group-32 prefetch (C++ reader, opt-in)
++    "VLLM_GFX906_QGEMM_M4_PREFETCH": lambda: (
++        os.getenv("VLLM_GFX906_QGEMM_M4_PREFETCH") == "1"
++    ),
+     # layer-0 MoE quant
+     "VLLM_GFX906_QUANT_LAYER0_MOE": lambda: os.environ.get("VLLM_GFX906_QUANT_LAYER0_MOE", "1") != "0",
+     # keep FULL cudagraph for qwen4_exp (QSA-FN-12)

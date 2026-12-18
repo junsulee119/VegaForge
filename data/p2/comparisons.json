@@ -1,0 +1,170 @@
+[
+  {
+    "profile": "mtp_off",
+    "fixture": "legacy-2048",
+    "input_tokens": 2048,
+    "n_per_arm": 3,
+    "control_tg": 34.650152,
+    "selected_tg": 34.796022,
+    "gain_pct": 0.42098,
+    "first_changed_output_token_1based": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "profile": "mtp_off",
+    "fixture": "project-korean-2048",
+    "input_tokens": 2048,
+    "n_per_arm": 3,
+    "control_tg": 34.652554,
+    "selected_tg": 34.734795,
+    "gain_pct": 0.237329,
+    "first_changed_output_token_1based": [
+      null,
+      51,
+      null
+    ]
+  },
+  {
+    "profile": "mtp_off",
+    "fixture": "legacy-16384",
+    "input_tokens": 16384,
+    "n_per_arm": 2,
+    "control_tg": 29.708782,
+    "selected_tg": 30.273105,
+    "gain_pct": 1.899513,
+    "first_changed_output_token_1based": [
+      null,
+      null
+    ]
+  },
+  {
+    "profile": "mtp_off",
+    "fixture": "legacy-32768",
+    "input_tokens": 32768,
+    "n_per_arm": 1,
+    "control_tg": 25.498312,
+    "selected_tg": 25.627779,
+    "gain_pct": 0.507748,
+    "first_changed_output_token_1based": [
+      null
+    ]
+  },
+  {
+    "profile": "mtp_off",
+    "fixture": "legacy-65536",
+    "input_tokens": 65536,
+    "n_per_arm": 1,
+    "control_tg": 19.650204,
+    "selected_tg": 20.314818,
+    "gain_pct": 3.382227,
+    "first_changed_output_token_1based": [
+      231
+    ]
+  },
+  {
+    "profile": "mtp_off",
+    "fixture": "legacy-130816",
+    "input_tokens": 130816,
+    "n_per_arm": 1,
+    "control_tg": 13.3976,
+    "selected_tg": 14.388424,
+    "gain_pct": 7.395534,
+    "first_changed_output_token_1based": [
+      null
+    ]
+  },
+  {
+    "profile": "mtp3_through_64k",
+    "fixture": "legacy-2048",
+    "input_tokens": 2048,
+    "n_per_arm": 3,
+    "control_tg": 57.955055,
+    "selected_tg": 63.248715,
+    "gain_pct": 9.134077,
+    "first_changed_output_token_1based": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "profile": "mtp3_through_64k",
+    "fixture": "project-korean-2048",
+    "input_tokens": 2048,
+    "n_per_arm": 3,
+    "control_tg": 50.859858,
+    "selected_tg": 51.745444,
+    "gain_pct": 1.74123,
+    "first_changed_output_token_1based": [
+      null,
+      103,
+      null
+    ]
+  },
+  {
+    "profile": "mtp3_through_64k",
+    "fixture": "pilot-dialogue-revision-off-greedy",
+    "input_tokens": 201,
+    "n_per_arm": 3,
+    "control_tg": 67.97708,
+    "selected_tg": 63.822931,
+    "gain_pct": -6.111103,
+    "first_changed_output_token_1based": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "profile": "mtp3_through_64k",
+    "fixture": "legacy-16384",
+    "input_tokens": 16384,
+    "n_per_arm": 2,
+    "control_tg": 45.022994,
+    "selected_tg": 51.200792,
+    "gain_pct": 13.721429,
+    "first_changed_output_token_1based": [
+      null,
+      null
+    ]
+  },
+  {
+    "profile": "mtp3_through_64k",
+    "fixture": "legacy-32768",
+    "input_tokens": 32768,
+    "n_per_arm": 1,
+    "control_tg": 36.15857,
+    "selected_tg": 40.839383,
+    "gain_pct": 12.94524,
+    "first_changed_output_token_1based": [
+      null
+    ]
+  },
+  {
+    "profile": "mtp3_through_64k",
+    "fixture": "legacy-65536",
+    "input_tokens": 65536,
+    "n_per_arm": 1,
+    "control_tg": 24.989982,
+    "selected_tg": 28.970917,
+    "gain_pct": 15.93012,
+    "first_changed_output_token_1based": [
+      null
+    ]
+  },
+  {
+    "profile": "mtp3_128k",
+    "fixture": "legacy-130816",
+    "input_tokens": 130816,
+    "n_per_arm": 1,
+    "control_tg": 15.511162,
+    "selected_tg": 17.950259,
+    "gain_pct": 15.724782,
+    "first_changed_output_token_1based": [
+      98
+    ]
+  }
+]

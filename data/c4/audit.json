@@ -1,0 +1,114 @@
+{
+  "experiment": "EXP-20260927-006-vllm-m4-awq",
+  "files_matching_manifest": 437,
+  "original": {
+    "processes": 2,
+    "requests": 6,
+    "median_tg": 53.925310400164804,
+    "tg_range": [
+      53.472357997219284,
+      55.6641579163338
+    ],
+    "median_ms_per_round": 62.66689194719858,
+    "rounds": [
+      75,
+      73,
+      75,
+      76,
+      76,
+      76
+    ],
+    "same_output_as_first_original": 5
+  },
+  "relinked_off": {
+    "processes": 1,
+    "requests": 3,
+    "median_tg": 53.565507984817124,
+    "tg_range": [
+      53.55217074960901,
+      53.5981466507355
+    ],
+    "median_ms_per_round": 62.63850160528244,
+    "rounds": [
+      76,
+      76,
+      76
+    ],
+    "same_output_as_first_original": 3
+  },
+  "C4": {
+    "processes": 2,
+    "requests": 6,
+    "median_tg": 56.936833124677094,
+    "tg_range": [
+      56.84700854609823,
+      57.01145233103604
+    ],
+    "median_ms_per_round": 58.92958563153546,
+    "rounds": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "same_output_as_first_original": 5
+  },
+  "prompt_sha256": "c01bbbedcaf711a80992299401b03c9de0b8e009eabc39a2de9c27c10daa7045",
+  "tg_gain_pct": 5.584618247284268,
+  "tg_gain_vs_relinked_pct": 6.29383584080927,
+  "round_time_reduction_pct": 5.963765234778318,
+  "C4_partial_matches_vs_clone": 15,
+  "stock_repeat_exact": 0,
+  "C4_final_exact": 0,
+  "C4_max_relative_rms_pct": 0.13398528582517505,
+  "all_variants_max_relative_rms_pct": 0.13544560826848448,
+  "M4_shapes": [
+    {
+      "name": "gate_up",
+      "K": 5120,
+      "N": 34816,
+      "stock_us": 217.31760104497275,
+      "C4_us": 193.95283857981363,
+      "matches_skinny8_shape": true
+    },
+    {
+      "name": "down",
+      "K": 17408,
+      "N": 5120,
+      "stock_us": 127.3080309232076,
+      "C4_us": 113.38190237681071,
+      "matches_skinny8_shape": true
+    },
+    {
+      "name": "gdn_input",
+      "K": 5120,
+      "N": 16384,
+      "stock_us": 112.15275526046753,
+      "C4_us": 101.49577260017395,
+      "matches_skinny8_shape": true
+    },
+    {
+      "name": "out",
+      "K": 6144,
+      "N": 5120,
+      "stock_us": 59.429471691449486,
+      "C4_us": 50.99580188592275,
+      "matches_skinny8_shape": true
+    },
+    {
+      "name": "attention_input",
+      "K": 5120,
+      "N": 14336,
+      "stock_us": 99.46870803833008,
+      "C4_us": 88.55089545249939,
+      "matches_skinny8_shape": true
+    }
+  ],
+  "trace_awq_ms_per_full_round": {
+    "baseline": 32.799875,
+    "candidate": 28.991962736842105
+  },
+  "trace_files_checked_in_tar": 3
+}
